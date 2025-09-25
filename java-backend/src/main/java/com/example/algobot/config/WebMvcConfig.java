@@ -22,10 +22,14 @@ public class WebMvcConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOrigins(allowedOrigins.split(","))
+                .allowedOrigins(allowed_origins())
                 .allowedMethods("*")
                 .allowedHeaders("*")
                 .allowCredentials(true);
+    }
+
+    private String[] allowed_origins() {
+        return allowedOrigins.split(",");
     }
 
     @Override
@@ -48,7 +52,6 @@ public class WebMvcConfig implements WebMvcConfigurer {
      */
     @Bean
     public StandardServletMultipartResolver multipartResolver() {
-        StandardServletMultipartResolver resolver = new StandardServletMultipartResolver();
-        return resolver;
+        return new StandardServletMultipartResolver();
     }
 }
