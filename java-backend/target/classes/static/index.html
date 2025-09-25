@@ -50,15 +50,57 @@
       </div>
     </aside>
 
-    <!-- 右侧：工具条 + 对话区 + question -->
+    <!-- 右侧：工具条 + 提交按钮 + 对话区 + question -->
     <section class="col-span-12 md:col-span-9 flex flex-col gap-4">
       <!-- 工具条 -->
       <div class="card bg-base-100 shadow-xl">
         <div class="card-body p-4">
-          <div class="flex flex-col md:flex-row gap-3 items-start md:items-end">
-            <div>
-              <label class="label"><span class="label-text">model</span></label>
-              <select id="model" class="select select-bordered w-56">
+          <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+
+            <!-- 本地知识库 -->
+            <div class="form-control">
+              <label class="label"><span class="label-text text-sm">本地知识库</span></label>
+              <label class="flex items-center gap-2 mb-2">
+                <input id="toggle-rag" type="checkbox" class="toggle toggle-primary toggle-sm">
+                <span class="text-sm">启用RAG</span>
+              </label>
+              <select id="rag-mode" class="select select-bordered select-sm">
+                <option value="full">全文引用</option>
+                <option value="chunks" selected>切片检索</option>
+                <option value="hybrid">混合检索</option>
+              </select>
+              <div class="mt-2 flex gap-1">
+                <button id="btn-rag-refresh" class="btn btn-xs">刷新</button>
+                <button id="btn-rag-addpdf" class="btn btn-xs">添加PDF</button>
+              </div>
+            </div>
+
+            <!-- 联网搜索 -->
+            <div class="form-control">
+              <label class="label"><span class="label-text text-sm">联网搜索</span></label>
+              <label class="flex items-center gap-2">
+                <input id="toggle-websearch" type="checkbox" class="toggle toggle-primary toggle-sm">
+                <span class="text-sm">启用</span>
+              </label>
+            </div>
+
+            <!-- 可调用工具 -->
+            <div class="form-control">
+              <label class="label"><span class="label-text text-sm">可调用工具</span></label>
+              <label class="flex items-center gap-2">
+                <input id="tool-weather" type="checkbox" class="checkbox checkbox-primary checkbox-sm">
+                <span class="text-sm">知心天气</span>
+              </label>
+              <label class="flex items-center gap-2">
+                <input id="tool-wait" type="checkbox" class="checkbox checkbox-primary checkbox-sm">
+                <span class="text-sm">稍后等待</span>
+              </label>
+            </div>
+
+            <!-- 模型与语言 -->
+            <div class="form-control">
+              <label class="label"><span class="label-text text-sm">模型</span></label>
+              <select id="model" class="select select-bordered select-sm mb-2">
                 <option>qwen-flash</option>
                 <option>qwen-plus</option>
                 <option selected>qwen3-coder-plus</option>
@@ -68,46 +110,63 @@
                 <option>gpt-4o-mini</option>
                 <option>gpt-3.5-turbo</option>
               </select>
-            </div>
 
-            <div>
-              <label class="label"><span class="label-text">lang</span></label>
-              <select id="lang" class="select select-bordered w-40">
+              <label class="label"><span class="label-text text-sm">语言</span></label>
+              <select id="lang" class="select select-bordered select-sm">
                 <option value="zh-CN" selected>zh-CN</option>
                 <option value="en-US">en-US</option>
-                <option value="等待更多">zh-TW</option>
+                <option value="zh-TW">zh-TW</option>
               </select>
             </div>
 
-            <div class="md:ml-auto">
-              <button id="send-btn" class="btn btn-primary mt-6 md:mt-0">提交</button>
+          </div>
+
+          <!-- 文件上传区域 -->
+          <div class="mt-4">
+            <label class="label"><span class="label-text text-sm">文件上传</span></label>
+            <div class="flex items-center gap-2 mb-2">
+              <input id="file-upload" type="file" class="file-input file-input-bordered file-input-sm w-full max-w-xs" multiple>
+              <button id="upload-btn" class="btn btn-sm btn-outline">上传</button>
+            </div>
+            <!-- 已上传文件显示区域 -->
+            <div id="uploaded-files" class="flex flex-wrap gap-1 mt-2 min-h-[24px]">
+              <!-- 文件badge会插入到这里 -->
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 分隔线 -->
-      <div class="divider my-0"></div>
-
       <!-- 对话区 -->
       <div class="card bg-base-100 shadow-xl flex-1">
-        <div id="chat" class="card-body p-4 space-y-4 overflow-auto h-[52vh]">
+        <div id="chat" class="card-body p-4 space-y-4 overflow-auto h-[45vh]">
           <!-- 消息气泡会插入到这里 -->
         </div>
       </div>
 
-      <!-- 问题输入 -->
+      <!-- 提交按钮 + 问题输入 并列布局（简洁版）-->
       <div class="card bg-base-100 shadow-xl">
         <div class="card-body p-4">
           <label class="label"><span class="label-text">question</span></label>
-          <textarea id="question-input" class="textarea textarea-bordered h-28 w-full" placeholder="输入你的算法问题，Ctrl+Enter 快速发送"></textarea>
+          <div class="flex gap-3 items-end">
+            <!-- 问题输入区域 -->
+            <div class="flex-1">
+              <textarea id="question-input" class="textarea textarea-bordered h-28 w-full" placeholder="输入你的算法问题，Ctrl+Enter 快速发送"></textarea>
+            </div>
+            <!-- 提交按钮区域 -->
+            <div class="flex-shrink-0">
+              <button id="send-btn" class="btn btn-primary h-28 w-16">
+                🚀<br>提交
+              </button>
+            </div>
+          </div>
         </div>
       </div>
+
     </section>
   </div>
 </main>
 
 <!-- 加个版本号避免缓存旧 JS -->
-<script src="/js/app.js?v=3"></script>
+<script src="/js/app.js?v=4"></script>
 </body>
 </html>

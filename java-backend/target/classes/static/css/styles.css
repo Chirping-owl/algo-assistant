@@ -8,8 +8,41 @@
     border-radius: 0.75rem;
 }
 
-/* 左侧菜单项更紧凑 */
+/* 左侧菜单项更紧凑，为删除按钮留出空间 */
 .menu li > a {
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
+    padding-right: 0.5rem;
+}
+
+/* 删除按钮悬停效果 */
+.menu li > a button {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.menu li > a:hover button {
+    opacity: 1;
+}
+
+/* 文件上传区域样式 */
+#uploaded-files .badge {
+    max-width: 150px;
+}
+
+#uploaded-files .badge span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 工具条更紧凑的布局 */
+.form-control .label {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+}
+
+/* 提交按钮区域 */
+.btn-wide {
+    min-width: 200px;
 }
