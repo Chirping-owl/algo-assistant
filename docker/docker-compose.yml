@@ -1,0 +1,22 @@
+version: "3.9"
+services:
+  fastapi:
+    build:
+      context: ../python-fastapi
+      dockerfile: ../docker/fastapi.Dockerfile
+    environment:
+      - DEFAULT_MODEL=${DEFAULT_MODEL:-qwen3-coder-plus}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
+      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-replace_me}
+      - REDIS_URL=${REDIS_URL:-}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:8080}
+    ports:
+      - "8000:8000"
+  java:
+    build:
+      context: ../java-backend
+      dockerfile: ../docker/java.Dockerfile
+    environment:
+      - FASTAPI_BASE_URL=http://fastapi:8000
+    ports:
+      - "8080:8080"

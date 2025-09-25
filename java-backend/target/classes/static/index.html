@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <title>算法答疑助手 Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:2rem;line-height:1.5}
+    textarea,input,select{width:100%;padding:.6rem;margin:.2rem 0}
+    button{padding:.6rem 1rem;cursor:pointer}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    pre{background:#111;color:#eee;padding:1rem;overflow:auto;border-radius:8px}
+    .card{border:1px solid #ddd;border-radius:8px;padding:1rem}
+  </style>
+</head>
+<body>
+  <h1>算法答疑助手 Demo</h1>
+  <div class="grid">
+    <div class="card">
+      <label>conversation_id</label>
+      <input id="conv" value="demo-uuid"/>
+      <label>question</label>
+      <textarea id="q" rows="5">给定一个整数数组，求最大子数组和？</textarea>
+      <label>constraints</label>
+      <input id="constraints" value="O(n)"/>
+      <label>model</label>
+      <input id="model" value="qwen3-coder-plus"/>
+      <label>lang</label>
+      <select id="lang">
+        <option>zh-CN</option>
+        <option>en-US</option>
+      </select>
+      <button onclick="send()">提交</button>
+    </div>
+    <div class="card">
+      <h3>原始 JSON</h3>
+      <pre id="raw"></pre>
+      <h3>摘要视图</h3>
+      <div id="summary"></div>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

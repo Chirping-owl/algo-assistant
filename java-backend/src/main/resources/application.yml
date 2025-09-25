@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+fastapi:
+  base-url: http://localhost:8000
+
+http:
+  timeout:
+    connect: 5000
+    read: 10000
+
+cors:
+  allowed-origins: http://localhost:8080,http://127.0.0.1:8080
+
+spring:
+  mvc:
+    async:
+      request-timeout: 10000

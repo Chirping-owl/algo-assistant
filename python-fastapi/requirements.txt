@@ -1,0 +1,29 @@
+# FastAPI核心
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+
+# LangChain生态 - 主要变更
+langchain
+langchain-openai
+langchain-community
+langchain-core
+
+# OpenAI (LangChain依赖)
+openai
+
+# 数据存储
+redis
+
+# 日志
+loguru
+
+# HTTP和工具
+httpx
+python-multipart
+python-dotenv
+
+# 开发和测试
+pytest
+pytest-asyncio
