@@ -1,44 +1,113 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="corporate">
 <head>
-  <meta charset="utf-8"/>
-  <title>算法答疑助手 Demo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <style>
-    body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:2rem;line-height:1.5}
-    textarea,input,select{width:100%;padding:.6rem;margin:.2rem 0}
-    button{padding:.6rem 1rem;cursor:pointer}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-    pre{background:#111;color:#eee;padding:1rem;overflow:auto;border-radius:8px}
-    .card{border:1px solid #ddd;border-radius:8px;padding:1rem}
-  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>算法答疑助手 · Demo</title>
+
+  <!-- 避免 500 favicon 报错 -->
+  <link rel="icon" href="data:,">
+
+  <!-- Tailwind + daisyUI（开发期用 CDN；生产建议本地构建） -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" />
+
+  <!-- 代码高亮：先加载库，再初始化 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/highlight.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.hljs && document.querySelectorAll('pre code').length) {
+        hljs.highlightAll();
+      }
+    });
+  </script>
+
+  <!-- 自定义样式 -->
+  <link rel="stylesheet" href="/css/styles.css" />
 </head>
-<body>
-  <h1>算法答疑助手 Demo</h1>
-  <div class="grid">
-    <div class="card">
-      <label>conversation_id</label>
-      <input id="conv" value="demo-uuid"/>
-      <label>question</label>
-      <textarea id="q" rows="5">给定一个整数数组，求最大子数组和？</textarea>
-      <label>constraints</label>
-      <input id="constraints" value="O(n)"/>
-      <label>model</label>
-      <input id="model" value="qwen3-coder-plus"/>
-      <label>lang</label>
-      <select id="lang">
-        <option>zh-CN</option>
-        <option>en-US</option>
-      </select>
-      <button onclick="send()">提交</button>
-    </div>
-    <div class="card">
-      <h3>原始 JSON</h3>
-      <pre id="raw"></pre>
-      <h3>摘要视图</h3>
-      <div id="summary"></div>
-    </div>
+
+<body class="min-h-screen bg-base-200">
+<!-- 顶部 -->
+<div class="navbar bg-base-100 shadow-sm">
+  <div class="container mx-auto px-4">
+    <a class="text-2xl font-bold">算法答疑助手</a>
   </div>
-  <script src="js/app.js"></script>
+</div>
+
+<main class="container mx-auto px-4 py-6">
+  <div class="grid grid-cols-12 gap-6">
+    <!-- 左侧：Add + History -->
+    <aside class="col-span-12 md:col-span-3">
+      <div class="card bg-base-100 shadow-xl h-[78vh] flex">
+        <div class="card-body p-4 gap-4 overflow-hidden">
+          <div class="flex items-center justify-between">
+            <h2 class="card-title text-lg">History</h2>
+            <button id="add-chat" class="btn btn-sm btn-primary">Add</button>
+          </div>
+          <ul id="history" class="menu bg-base-100 rounded-box overflow-auto flex-1"></ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右侧：工具条 + 对话区 + question -->
+    <section class="col-span-12 md:col-span-9 flex flex-col gap-4">
+      <!-- 工具条 -->
+      <div class="card bg-base-100 shadow-xl">
+        <div class="card-body p-4">
+          <div class="flex flex-col md:flex-row gap-3 items-start md:items-end">
+            <div>
+              <label class="label"><span class="label-text">model</span></label>
+              <select id="model" class="select select-bordered w-56">
+                <option>qwen-flash</option>
+                <option>qwen-plus</option>
+                <option selected>qwen3-coder-plus</option>
+                <option>deepseek-chat</option>
+                <option>deepseek-reasoner</option>
+                <option>gpt-4o</option>
+                <option>gpt-4o-mini</option>
+                <option>gpt-3.5-turbo</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="label"><span class="label-text">lang</span></label>
+              <select id="lang" class="select select-bordered w-40">
+                <option value="zh-CN" selected>zh-CN</option>
+                <option value="en-US">en-US</option>
+                <option value="等待更多">zh-TW</option>
+              </select>
+            </div>
+
+            <div class="md:ml-auto">
+              <button id="send-btn" class="btn btn-primary mt-6 md:mt-0">提交</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 分隔线 -->
+      <div class="divider my-0"></div>
+
+      <!-- 对话区 -->
+      <div class="card bg-base-100 shadow-xl flex-1">
+        <div id="chat" class="card-body p-4 space-y-4 overflow-auto h-[52vh]">
+          <!-- 消息气泡会插入到这里 -->
+        </div>
+      </div>
+
+      <!-- 问题输入 -->
+      <div class="card bg-base-100 shadow-xl">
+        <div class="card-body p-4">
+          <label class="label"><span class="label-text">question</span></label>
+          <textarea id="question-input" class="textarea textarea-bordered h-28 w-full" placeholder="输入你的算法问题，Ctrl+Enter 快速发送"></textarea>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- 加个版本号避免缓存旧 JS -->
+<script src="/js/app.js?v=3"></script>
 </body>
 </html>

@@ -36,7 +36,7 @@ class Settings(BaseSettings):
     # Log
     LOG_LEVEL: str = "INFO"
 
-    REQUEST_TIMEOUT: int = 30
+    REQUEST_TIMEOUT: int = 300
     MAX_RETRIES: int = 3
 
     def get_api_config(self, model_name: str) -> Dict[str, any]:

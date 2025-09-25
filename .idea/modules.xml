@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/algo-assistant.iml" filepath="$PROJECT_DIR$/.idea/algo-assistant.iml" />
+      <module fileurl="file://$PROJECT_DIR$/python-fastapi/untitled1/python-fastapi.iml" filepath="$PROJECT_DIR$/python-fastapi/untitled1/python-fastapi.iml" />
     </modules>
   </component>
 </project>

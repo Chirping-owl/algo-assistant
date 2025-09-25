@@ -9,7 +9,7 @@ import org.springframework.web.client.RestTemplate;
 @Configuration
 public class HttpClientConfig {
 
-    @Value("${http.timeout.connect:5000}")
+    @Value("${http.timeout.connect:300000}")
     private int connectTimeout;
 
     @Value("${http.timeout.read:10000}")

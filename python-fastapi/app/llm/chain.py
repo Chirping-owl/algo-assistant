@@ -142,7 +142,7 @@ class AlgorithmChain:
         # 历史：直接要求是 [{role, content}]，没有就用 []
         history: List[Dict[str, str]] = get("history") or []
 
-        few_shots = get("few_shots") or ""
+        few_shots = self.few_shots
 
         payload = {
             "question": get("question"),

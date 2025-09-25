@@ -1,0 +1,15 @@
+/* 对话区滚动更顺滑 */
+#chat { scroll-behavior: smooth; }
+
+/* 代码块高度限制与圆角 */
+#chat pre {
+    max-height: 40vh;
+    overflow: auto;
+    border-radius: 0.75rem;
+}
+
+/* 左侧菜单项更紧凑 */
+.menu li > a {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
