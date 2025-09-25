@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     DEEPSEEK_API_KEY: Optional[str] = None
     OPENAI_API_KEY: Optional[str] = None
 
-    DEFAULT_MODEL: str = Field(default="qwen3-coder-plus")
+    DEFAULT_MODEL: str = Field(default="qwen-flash")
     OPENAI_BASE_URL: Optional[str] = None
 
     # Provider base urls
