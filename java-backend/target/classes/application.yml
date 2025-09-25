@@ -16,3 +16,8 @@ spring:
   mvc:
     async:
       request-timeout: 10000
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
+      enabled: true
